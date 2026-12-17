@@ -1,0 +1,25 @@
+
+name: Docker CI Pipeline
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: docker build -t my-html-app .
+
+      - name: Test Docker Image
+        run: docker run -d -p 8080:80 --name test-container my-html-app
+
+      - name: Check Website
+        run: curl --fail http://localhost:8080
